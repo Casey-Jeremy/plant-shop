@@ -1,0 +1,388 @@
+/* src/pages/ProductListPage.css */
+.product-list-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fffe 0%, #f1f8f4 100%);
+  position: relative;
+}
+
+.product-list-page::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(76, 175, 80, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(102, 187, 106, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* --- Hero Section --- */
+.hero-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-showcase {
+  /* RE-ADDED BACKGROUND IMAGE AND OVERLAY */
+  background: 
+    linear-gradient(135deg, rgba(76, 175, 80, 0.8), rgba(46, 125, 50, 0.9)),
+    url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800') center/cover;
+  
+  border-radius: 32px;
+  padding: 3rem;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.hero-showcase > * {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-badge {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  padding: 0.75rem 1.5rem;
+  border-radius: 50px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  align-self: flex-start;
+  animation: fadeInDown 0.8s ease-out;
+}
+
+.hero-product {
+  text-align: center;
+  margin: 2rem 0;
+}
+
+.hero-product-image {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 20px;
+  margin-bottom: 1.5rem;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  animation: floatProduct 3s ease-in-out infinite;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.hero-product h2 {
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.hero-product p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-bottom: 1.5rem;
+}
+
+.hero-price {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ffeb3b;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  margin-bottom: 2rem;
+}
+
+.hero-cta {
+  background: linear-gradient(135deg, #ffeb3b, #ffc107);
+  color: #2d3748;
+  padding: 1.2rem 3rem;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  align-self: center;
+  box-shadow: 0 8px 30px rgba(255, 235, 59, 0.4);
+}
+
+.hero-cta:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 40px rgba(255, 235, 59, 0.6);
+}
+
+/* --- Category & Product Grid --- */
+.category-section {
+  margin-bottom: 2rem;
+}
+
+.category-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #2d3748;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  position: relative;
+}
+
+.category-title::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(135deg, #4caf50, #66bb6a);
+  border-radius: 2px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+/* --- ProductCard Styling (for individual cards in the grid and categories) --- */
+/* Note: These styles were previously named `grid-product-card`, `grid-product-image`, etc.
+   If you still want the original ProductCard component to look like your advanced design,
+   you'll need to apply these styles to it directly or use a more generic class name
+   that both your Hero section's ProductCard and the category ProductCards use. */
+.product-card { /* Using .product-card assuming it's the class in your ProductCard component */
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.product-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(76, 175, 80, 0.1), transparent);
+  transition: left 0.6s;
+}
+
+.product-card:hover::before {
+  left: 100%;
+}
+
+.product-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 15px 50px rgba(76, 175, 80, 0.15);
+  border-color: rgba(76, 175, 80, 0.3);
+}
+
+.product-card .product-badge { /* Specific for badges within ProductCard */
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+  color: white;
+  padding: 0.3rem 0.8rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+.product-card .favorite-btn { /* Specific for favorite button within ProductCard */
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 2;
+  font-size: 1.2rem;
+}
+
+.product-card .favorite-btn:hover {
+  background: white;
+  transform: scale(1.1);
+  color: #ff6b6b;
+}
+
+.product-card .product-image { /* Using .product-image, assuming it's the class in your ProductCard component */
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  transition: all 0.4s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+.product-card .product-name { /* Using .product-name */
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0.5rem 0;
+  color: #2d3748;
+  position: relative;
+  z-index: 1;
+}
+
+.product-card .product-category { /* New style for category, assuming your ProductCard has it */
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+  text-transform: capitalize;
+}
+
+.product-card .product-price { /* Using .product-price */
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #4caf50;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.product-card .grid-rating { /* Assuming you'll add rating to ProductCard */
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin-bottom: 1rem;
+}
+
+.product-card .grid-rating span {
+  color: #ffd700;
+  font-size: 0.9rem;
+}
+
+.product-card .add-to-cart-btn { /* Using .add-to-cart-btn */
+  background: linear-gradient(135deg, #4caf50, #66bb6a);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 0.8rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.product-card .add-to-cart-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(76, 175, 80, 0.3);
+}
+
+/* --- View All Button --- */
+.view-all-btn {
+  display: block;
+  margin: 3rem auto;
+  background: linear-gradient(135deg, #4caf50, #66bb6a);
+  color: white;
+  padding: 1rem 3rem;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 8px 30px rgba(76, 175, 80, 0.3);
+}
+
+.view-all-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(76, 175, 80, 0.4);
+}
+
+/* --- Keyframe Animations --- */
+@keyframes floatProduct {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 968px) {
+  .hero-section {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .hero-showcase {
+    min-height: 400px;
+    padding: 2rem;
+  }
+  .hero-product-image {
+    width: 200px;
+    height: 200px;
+  }
+  .hero-product h2 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 1.5rem;
+  }
+  .hero-showcase {
+    padding: 1.5rem;
+    min-height: 350px;
+  }
+  .hero-badge {
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+  }
+  .hero-product-image {
+    width: 150px;
+    height: 150px;
+  }
+  .hero-product h2 {
+    font-size: 1.8rem;
+  }
+  .hero-price {
+    font-size: 1.5rem;
+  }
+  .product-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .product-card .product-image {
+    height: 160px;
+  }
+}
